@@ -1,20 +1,22 @@
 CAPI=2:
-name: me:demo:ctoverilog:0.1.0
+name: specs:c-to-verilog:example:1.0.0
 
 generators:
-  ctoverilog_gen:
+  c-to-verilog-generator:
     interpreter: c-to-verilog
     command: ""
     cache_type: input
     file_input_parameters: src
 
 generate:
-  ctoverilog:
-    generator: ctoverilog_gen
-    parameters: {src: icrc1.c}
+  c-to-verilog:
+    generator: c-to-verilog-generator
+    parameters: {
+        src: icrc1.c
+    }
 
 targets:
   default:
     default_tool: icarus
     toplevel: top
-    generate: [ctoverilog]
+    generate: [c-to-verilog]
