@@ -1,0 +1,28 @@
+CAPI=2:
+name: specs:onnx-to-verilog:example:1.0.0
+
+generators:
+  onnx-to-verilog-generator:
+    interpreter: onnx-to-verilog
+    command: ""
+    cache_type: none
+    file_input_parameters: src
+
+generate:
+  onnx-to-verilog:
+    generator: onnx-to-verilog-generator
+    parameters:
+        src: model.onnx
+        bambu_arguments:
+            --top-fname: entry
+            --clock-period: 25
+            --clock-name: clk
+            --disable-reg-init-value:
+            -lm:
+            -v4:
+
+targets:
+  default:
+    default_tool: icarus
+    toplevel: top
+    generate: [onnx-to-verilog]
