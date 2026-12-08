@@ -58,4 +58,4 @@ Then, run with the following command:
 fusesoc run --setup specs:onnx-to-verilog:example
 ```
 
-After the setup phase terminates, the `build` directory will now include a `model.v` file that can be used by the backend for synthesis.
+After the setup phase terminates, the `build` directory will include a `model.v` file that can be used by the backend for synthesis.
