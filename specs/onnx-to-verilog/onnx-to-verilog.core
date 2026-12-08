@@ -5,20 +5,20 @@ generators:
   onnx-to-verilog-generator:
     interpreter: onnx-to-verilog
     command: ""
-    cache_type: none
+    cache_type: input
     file_input_parameters: src
 
 generate:
   onnx-to-verilog:
     generator: onnx-to-verilog-generator
     parameters:
-        src: model.onnx
+        input: model.onnx
+        output: model.v
+        steps: [onnx-to-c, c-to-verilog]
         bambu_arguments:
-            --top-fname: entry
             --clock-period: 25
             --clock-name: clk
             --disable-reg-init-value:
-            -lm:
             -v4:
 
 targets:
